@@ -1,16 +1,51 @@
-# React + Vite
+# Task Tracker (Frontend)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is the responsive frontend web application for the Task Tracker project. Built using React and Vite, it provides a user interface for creating, viewing, updating, and deleting tasks.
 
-Currently, two official plugins are available:
+## Features
+* Live Task Management: Add, complete, and delete tasks instantly.
+* Responsive Design: Clean layout optimized for both desktop and mobile views.
+* API Integration: Connects to an external Express and AWS DynamoDB REST API using the native Fetch API.
+* Optimized Development: Built on Vite for fast development and build cycles.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
+* Framework: React.js
+* Build Tool: Vite
+* HTTP Client: Fetch API
+* Styling: Vanilla CSS
 
-## React Compiler
+## Prerequisites
+Before running this project, ensure you have:
+* Node.js v22
+* The Task Tracker Backend running locally on port 3000
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Installation and Setup
 
-## Expanding the ESLint configuration
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/chamroeunSen/task_tracker_frontend.git
+   ```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Configure Environment Variables:
+   Create a .env file in the root of the frontend directory to link your backend API:
+   ```env
+   VITE_API_URL=http://localhost:3000
+   ```
+
+## Running the Application
+
+* Development Mode:
+  ```bash
+  npm run dev
+  ```
+  The app will run locally at http://localhost:5173 by default.
+
+* Build for Production:
+  ```bash
+  npm run build
+  ```
