@@ -46,15 +46,29 @@ export default function App() {
 
 
   // INITIALIZER PIPELINE
-  async function loadData() {
-    try {
-      const [allTasks, allProjects] = await Promise.all([getTasks(), getProjects()]);
-      setTasks(allTasks || []);
-      setProjects(allProjects || []);
-    } catch (err) {
-      console.error("Failed to sync backend items:", err);
+async function loadData() {
+  // Early exit to stop making useless web requests.
+  if (!localStorage.getItem('orbit_token')) return; 
+  
+  try {
+    const [allTasks, allProjects] = await Promise.all([getTasks(), getProjects()]);
+    
+    // Fallback defaults to ensure variables are always arrays before hitting view states
+    setTasks(Array.isArray(allTasks) ? allTasks : []);
+    setProjects(Array.isArray(allProjects) ? allProjects : []);
+  } catch (err) {
+    console.error("Security interception caught during sync:", err.message);
+    
+    // AUTOMATIC LOGOUT ON EXPIRED OR INVALID ACCESS PASSPORTS
+    if (err.message.includes("missing") || err.message.includes("expired") || err.message.includes("token")) {
+      localStorage.removeItem('orbit_token');
+      setToken(null); // Instantly clears view layout back to login panel
+      setTasks([]);
+      setProjects([]);
+      alert("Your workspace session has expired. Please sign in again.");
     }
   }
+}
 
   useEffect(() => {
     if (token) {
