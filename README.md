@@ -1,51 +1,54 @@
-# Task Tracker (Frontend)
+# Orbit Workspaces (Frontend)
 
-This is the responsive frontend web application for the Task Tracker project. Built using React and Vite, it provides a user interface for creating, viewing, updating, and deleting tasks.
+This is the responsive frontend web application for Orbit Workspaces—a minimalist, cloud-native project and workflow management system heavily inspired by high-end engineering interfaces.
 
-## Features
-* Live Task Management: Add, complete, and delete tasks instantly.
-* Responsive Design: Clean layout optimized for both desktop and mobile views.
-* API Integration: Connects to an external Express and AWS DynamoDB REST API using the native Fetch API.
-* Optimized Development: Built on Vite for fast development and build cycles.
+## 🚀 Features
+*   **Dual-Entity Workflow Engine:** Full workspace coordination with projects tracking, sub-task structures, and standalone unassigned items.
+*   **Linear-Inspired Interface:** Sleek, high-contrast dark-mode dashboard featuring floating flat components and custom velocity completion bars.
+*   **Persistent Task Creation Modal:** Global creation prompt accessible from any viewport hook with smart field-clearing mechanisms.
+*   **Atomic State Management:** Complete client-side synchronization binding directly to remote REST endpoints using the native Fetch API.
+*   **Mobile-Safe Execution:** Fully responsive navigation panel using collapsible opaque side drawer states.
 
-## Tech Stack
-* Framework: React.js
-* Build Tool: Vite
-* HTTP Client: Fetch API
-* Styling: Vanilla CSS
+## 🛠️ Tech Stack
+*   **Framework:** React.js (Hooks & Functional Components)
+*   **Build Automation Engine:** Vite
+*   **Styling Engine:** Tailwind CSS
+*   **Typography Framework:** Inter System Type Layouts
 
-## Prerequisites
-Before running this project, ensure you have:
-* Node.js v22
-* The Task Tracker Backend running locally on port 3000
+## 📋 Prerequisites
+Before booting this system, ensure you have:
+*   **Node.js v22.x** or higher installed.
+*   The **Orbit Workspaces Backend** service deployed or running locally on port 3000.
 
-## Installation and Setup
+## ⚙️ Installation and Setup
 
-1. Clone the repository:
+1. **Clone the repository:**
    ```bash
    git clone https://github.com/chamroeunSen/task_tracker_frontend.git
+   cd task_tracker_frontend
    ```
 
-2. Install dependencies:
+2. **Install node modules:**
    ```bash
    npm install
    ```
 
-3. Configure Environment Variables:
-   Create a .env file in the root of the frontend directory to link your backend API:
+3. **Configure Local Environment Settings:**
+   Create an ecosystem `.env` file in the root directory to point requests to your backend server application:
    ```env
-   VITE_API_URL=http://localhost:3000
+   VITE_API_URL=https://onrender.com
    ```
 
-## Running the Application
+## 🏃 Running the Application
 
-* Development Mode:
-  ```bash
-  npm run dev
-  ```
-  The app will run locally at http://localhost:5173 by default.
+*   **Development Platform:**
+    ```bash
+    npm run dev
+    ```
+    The application will mount locally at `http://localhost:5173`.
 
-* Build for Production:
-  ```bash
-  npm run build
-  ```
+*   **Production Compilation:**
+    ```bash
+    npm run build
+    ```
+    Generates an optimized, minified compilation bundle inside the `/dist` directory, fully prepped for static hosting deployment on **Render.com**.
