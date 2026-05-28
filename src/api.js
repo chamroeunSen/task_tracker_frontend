@@ -6,25 +6,26 @@ export async function getTasks() {
   return response.json();
 }
 
-export async function createTask(title) {
+export async function createTask(content) {
   const response = await fetch(`${API_URL}/tasks`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json'
     },
-    body: JSON.stringify({ title })
+    body: JSON.stringify(content)
   });
 
-  return response.json();
+  console.log(response)
+  // return response.json();
 }
 
-export async function toggleTask(id, completed) {
-  await fetch(`${API_URL}/tasks/${id}/toggle`, {
-    method: 'PATCH',
+export async function updateTask(id, content) {
+  await fetch(`${API_URL}/tasks/${id}`, {
+    method: 'PUT',
     headers: {
       'Content-Type': 'application/json'
     },
-    body: JSON.stringify({ completed })
+    body: JSON.stringify(content)
   });
 }
 
@@ -42,19 +43,19 @@ export async function getProjects() {
   return response.json();
 }
 
-export async function createProject(title) {
+export async function createProject(content) {
   const response = await fetch(`${API_URL}/projects`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json'
     },
-    body: JSON.stringify({ title })
+    body: JSON.stringify(content)
   });
 
-  return response.json();
+  return response;
 }
 
-export async function toggleProject(id, completed) {
+export async function updateProject(id, completed) {
   await fetch(`${API_URL}/projects/${id}/toggle`, {
     method: 'PATCH',
     headers: {
