@@ -56,6 +56,12 @@ h1, h2, h3, h4, h5, h6, p {
   margin-bottom: 20px;
 }
 
+.app-panel {
+  background-color: #27272a; /* Lighter slate grey for rich floating panel contrast */
+  border: none !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4); /* Enhanced deep drop shadow */
+}
+
 input, select {
   background: #2b2d35;
   color: white;
