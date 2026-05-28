@@ -2,11 +2,13 @@ import React, { useEffect, useState } from 'react';
 import DashboardView from './components/DashboardView';
 import ProjectsView from './components/ProjectsView';
 import TasksView from './components/TasksView';
+import AuthView from './components/AuthView'; // Import our secure gate
 
 // Import our pure front-to-back API handlers
 import { 
   getTasks, createTask, updateTask, deleteTask,
-  getProjects, createProject, updateProject, deleteProject 
+  getProjects, createProject, updateProject, deleteProject,
+  login, register
 } from './api';
 
 export default function App() {
@@ -24,18 +26,60 @@ export default function App() {
     title: '', description: '', projectId: '', priority: 'medium', status: 'todo'
   });
 
+  // Read existing session passport token state on initial application layout load
+  const [token, setToken] = useState(localStorage.getItem('orbit_token') || null);
+  
+
+  const handleAuthSuccess = (newToken) => {
+    localStorage.setItem('orbit_token', newToken);
+    setToken(newToken);
+    loadData(); // Fire database fetches once access keys pass verification gates
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('orbit_token');
+    setToken(null);
+    setTasks([]); // Clean data rows from component memory array space
+  };
+
+  
+
+
   // INITIALIZER PIPELINE
-  async function loadData() {
-    try {
-      const [allTasks, allProjects] = await Promise.all([getTasks(), getProjects()]);
-      setTasks(allTasks || []);
-      setProjects(allProjects || []);
-    } catch (err) {
-      console.error("Failed to sync backend items:", err);
+async function loadData() {
+  // Early exit to stop making useless web requests.
+  if (!localStorage.getItem('orbit_token')) return; 
+  
+  try {
+    const [allTasks, allProjects] = await Promise.all([getTasks(), getProjects()]);
+    
+    // Fallback defaults to ensure variables are always arrays before hitting view states
+    setTasks(Array.isArray(allTasks) ? allTasks : []);
+    setProjects(Array.isArray(allProjects) ? allProjects : []);
+  } catch (err) {
+    console.error("Security interception caught during sync:", err.message);
+    
+    // AUTOMATIC LOGOUT ON EXPIRED OR INVALID ACCESS PASSPORTS
+    if (err.message.includes("missing") || err.message.includes("expired") || err.message.includes("token")) {
+      localStorage.removeItem('orbit_token');
+      setToken(null); // Instantly clears view layout back to login panel
+      setTasks([]);
+      setProjects([]);
+      alert("Your workspace session has expired. Please sign in again.");
     }
   }
+}
 
-  useEffect(() => { loadData(); }, []);
+  useEffect(() => {
+    if (token) {
+      loadData();
+    } else {
+      // Flush memory data arrays instantly on exit so no stale rows bleed through
+      setTasks([]);
+      setProjects([]);
+      setCurrentPage('dashboard');
+    }
+  }, [token]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -90,7 +134,6 @@ export default function App() {
       projectName,
       projectDescription: projectDescription || '',
     };
-    console.log("on add", newProjectPayload)
     await createProject(newProjectPayload);
     loadData();
   }
@@ -103,6 +146,17 @@ export default function App() {
   async function handleDeleteProject(projectId) {
     await deleteProject(projectId);
     loadData();
+  }
+
+  // ================= RENDER INTERCEPTOR =================
+  if (!token) {
+    return (
+      <AuthView 
+        onAuthSuccess={handleAuthSuccess}
+        onLoginCall={login}
+        onRegisterCall={register}
+      />
+    );
   }
 
   return (
@@ -122,6 +176,9 @@ export default function App() {
           </nav>
         </div>
         <button onClick={() => setIsModalOpen(true)} className="primary w-full text-sm">+ New Task</button>
+        {/* Tip: You can place a "Logout" link button right at the very bottom of your sidebar array loop link list like this: */}
+        <button onClick={handleLogout} className="text-xs text-red-400 hover:text-red-300 font-bold p-2 text-left mt-auto">🔒 Sign Out</button>
+        
       </aside>
 
       {isSidebarOpen && <div onClick={() => setIsSidebarOpen(false)} className="fixed inset-0 bg-[#09090b] z-30 md:hidden" />}
