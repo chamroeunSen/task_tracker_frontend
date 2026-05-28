@@ -55,13 +55,13 @@ export async function createProject(content) {
   return response;
 }
 
-export async function updateProject(id, completed) {
-  await fetch(`${API_URL}/projects/${id}/toggle`, {
-    method: 'PATCH',
+export async function updateProject(id, content) {
+  await fetch(`${API_URL}/projects/${id}`, {
+    method: 'PUT',
     headers: {
       'Content-Type': 'application/json'
     },
-    body: JSON.stringify({ completed })
+    body: JSON.stringify( content )
   });
 }
 

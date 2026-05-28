@@ -69,7 +69,7 @@ export default function App() {
 
   // TASK UTILITIES PASSED TO SUB-COMPONENTS
   async function handleToggleStatus(taskId, currentStatus) {
-    const nextStatus = currentStatus === 'done' ? 'todo' : 'done';
+    const nextStatus = currentStatus === 'completed' ? 'todo' : 'completed';
     await updateTask(taskId, { status: nextStatus });
     loadData();
   }
@@ -185,7 +185,7 @@ export default function App() {
                 <div>
                   <label className="block text-[10px] text-gray-500 uppercase font-bold mb-1">Status</label>
                   <select name="status" value={taskForm.status} onChange={handleInputChange} className="w-full text-xs bg-[#121214]">
-                    <option value="todo">To Do</option><option value="in_progress">In Progress</option><option value="done">Done</option>
+                    <option value="todo">To Do</option><option value="in_progress">In Progress</option><option value="completed">Completed</option>
                   </select>
                 </div>
               </div>
